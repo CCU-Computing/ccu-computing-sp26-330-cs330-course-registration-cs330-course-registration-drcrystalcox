@@ -12,16 +12,54 @@ namespace cs330_proj1
         // so that I can register easily for courses that meet my program requirements
          public List<CourseOffering> getOfferingsByGoalIdAndSemester(String theGoalId, String semester) {
           //finish this method during the tutorial 
-          return null;
+          //use the repo to get the data from the database (data store)
+         List<CoreGoal> theGoals = repo.Goals;
+         List<CourseOffering> theOfferings = repo.Offerings;
+            
+      //Complete any other required functionality/business logic to satisfy the requirement
+         CoreGoal theGoal=null;
+         foreach(CoreGoal cg in theGoals) {
+         if(cg.Id.Equals(theGoalId)) {
+         theGoal=cg; break;
+ 
+            }
+         }
+          if(theGoal==null) throw new Exception("Didn't find the goal");
+          //search list of courses, then for each course, search offerings
+         List<CourseOffering> courseOfferingsThatMeetGoal = new List<CourseOffering>();
+            
+         foreach(CourseOffering c in theOfferings) {
+         if(c.Semester.Equals(semester) 
+            && theGoal.Courses.Contains(c.TheCourse) ) 
+         {
+         courseOfferingsThatMeetGoal.Add(c);
+         }
+ 
+         }
+         return courseOfferingsThatMeetGoal;
         }
 
         
         //Add more service functions here, as needed, for the project
 
         /* As a student, I want to see all available courses so that I know what my options are */
+         public List<Course> getCourses() {
+          return repo.Courses;
+         }
 
         /* As a student, I want to see all course offerings by semester, so that I can choose from what's
            available to register for next semester */
+           public List<CourseOffering> getCourseOfferingsBySemester(String semester) {
+         List<CourseOffering> result = new List<CourseOffering>();
+
+         foreach (CourseOffering co in repo.Offerings) {
+          if (co.Semester.Equals(semester)) {
+            result.Add(co);
+          }
+         }
+
+         return result;
+      }
 
         /* As a student I want to see all course offerings by semester and department so that I can 
         choose major courses to register for */
@@ -37,6 +75,5 @@ namespace cs330_proj1
            for a given semester, so that I can work with departments to get some courses offered
            that students can take to meet those goals */
 
-        
      }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using cs330_proj1;
 using System.Collections.Generic;
+using System.Data;
 
 namespace cs330courses
 {
@@ -9,6 +10,7 @@ namespace cs330courses
         static void Main(string[] args)
         {
             Console.WriteLine("Hello World!");
+            Console.WriteLine("My name is Tyler");
             
             CourseServices service = new CourseServices();
 
@@ -28,12 +30,13 @@ namespace cs330courses
             }
             Console.WriteLine("---------");
 
+            */
             List<CourseOffering> theList3 = service.getCourseOfferingsBySemester("Fall 2020");
             foreach(CourseOffering c in theList3) {
                 Console.WriteLine(c);
             }
             Console.WriteLine("---------");
-
+            /*
             List<CourseOffering> theList4 = service.getCourseOfferingsBySemesterAndDept("Fall 2020","CSCI");
             foreach(CourseOffering c in theList4) {
                 Console.WriteLine(c);
