@@ -3,7 +3,13 @@ using System.Collections.Generic;
 
 namespace cs330_proj1
 {
-    public class CourseRepository {
+    public interface ICourseRepository
+    {
+        List<Course> Courses {get;set;}
+        List<CoreGoal> Goals {get;set;}
+        List<CourseOffering> Offerings {get;set;}
+    }
+    public class CourseRepository : ICourseRepository {
         public List<Course> Courses {get;set;}
         public List<CoreGoal> Goals {get;set;}
         public List<CourseOffering> Offerings {get;set;}
@@ -42,10 +48,21 @@ namespace cs330_proj1
                 Description="communication descr"
 
             };
+            /* course added to test user story 4 */
+            Course c5 = new Course() {
+                Name="CSCI 330",
+                Title="Software Engineering",
+                Credits=4.0,
+                Description="engineering descr"
+
+            };
             Courses.Add(c1);
             Courses.Add(c2);
             Courses.Add(c3);
             Courses.Add(c4);
+
+            Courses.Add(c5);
+
             CourseOffering co1 = new CourseOffering() {
                 TheCourse=c1,
                 Section="D1",
@@ -64,9 +81,28 @@ namespace cs330_proj1
                 Semester="Spring 2022"
 
             };
+            /* sample data added to test user-branch-3 */
+            CourseOffering co4 = new CourseOffering() {
+                TheCourse=c4,
+                Section="01",
+                Semester="Fall 2020"
+
+            };
+            /* sample data added to test user-branch-4 */ 
+            CourseOffering co5 = new CourseOffering() {
+                TheCourse=c5,
+                Section="03",
+                Semester="Fall 2020"
+
+            };
+
             Offerings.Add(co1);
             Offerings.Add(co2);
             Offerings.Add(co3);
+
+            Offerings.Add(co4);
+            Offerings.Add(co5);
+            
             CoreGoal cg1 = new CoreGoal() {
                 Id="CG1",
                 Name="Artistic Expression",
