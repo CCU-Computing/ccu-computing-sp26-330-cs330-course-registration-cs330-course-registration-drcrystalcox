@@ -3,7 +3,14 @@ using System.Collections.Generic;
 
 namespace cs330_proj1
 {
-    public class CourseRepository {
+    public interface ICourseRepository {
+        public List<Course> Courses {get;set;}
+        public List<CoreGoal> Goals {get;set;}
+        public List<CourseOffering> Offerings {get;set;}
+        
+    }
+
+    public class CourseRepository : ICourseRepository {
         public List<Course> Courses {get;set;}
         public List<CoreGoal> Goals {get;set;}
         public List<CourseOffering> Offerings {get;set;}
@@ -49,7 +56,7 @@ namespace cs330_proj1
             CourseOffering co1 = new CourseOffering() {
                 TheCourse=c1,
                 Section="D1",
-                Semester="Spring 2021"
+                Semester="Fall 2020"
 
             };
             CourseOffering co2 = new CourseOffering() {
@@ -100,7 +107,7 @@ namespace cs330_proj1
         }//end constructor
 
 
-        public List<CourseOffering> getOfferingsByGoalIdAndSemester(String theGoalId, String semester) {
+        public List<CourseOffering> GetOfferingsByGoalIdAndSemester(String theGoalId, String semester) {
             CoreGoal theGoal=null;
             foreach(CoreGoal cg in Goals) {
                 if(cg.Id.Equals(theGoalId)) {
